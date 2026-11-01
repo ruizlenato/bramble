@@ -1327,6 +1327,7 @@ msgid "Clock"
 msgstr "Clock"
 
 #: packages/core/src/app/components/ui/modal.tsx
+#: packages/core/src/app/components/WindowTitleBar.tsx
 #: packages/core/src/app/routes/PasskeyVerifyRoute.tsx
 #: packages/core/src/app/screens/Restore/RestoreShell.tsx
 #: packages/core/src/app/screens/Settings/components/BackupSection.tsx
@@ -2976,6 +2977,14 @@ msgstr "Master password updated."
 msgid "Matching tags"
 msgstr "Matching tags"
 
+#: packages/core/src/app/components/WindowTitleBar.tsx
+msgid "Maximize"
+msgstr "Maximize"
+
+#: packages/core/src/app/components/WindowTitleBar.tsx
+msgid "Minimize"
+msgstr "Minimize"
+
 #: packages/core/src/app/screens/Settings/components/AppearanceSection.tsx
 msgid "Mode"
 msgstr "Mode"
@@ -3897,6 +3906,7 @@ msgid "Resetting invalidates your old code."
 msgstr "Resetting invalidates your old code."
 
 #: packages/core/src/app/bulk-actions/archive.tsx
+#: packages/core/src/app/components/WindowTitleBar.tsx
 #: packages/core/src/app/screens/EntryDetail/EntryDetail.tsx
 msgid "Restore"
 msgstr "Restore"

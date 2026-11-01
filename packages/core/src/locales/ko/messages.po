@@ -1211,6 +1211,7 @@ msgid "Clock"
 msgstr "시계"
 
 #: packages/core/src/app/components/ui/modal.tsx
+#: packages/core/src/app/components/WindowTitleBar.tsx
 #: packages/core/src/app/routes/PasskeyVerifyRoute.tsx
 #: packages/core/src/app/screens/Restore/RestoreShell.tsx
 #: packages/core/src/app/screens/Settings/components/BackupSection.tsx
@@ -2735,6 +2736,14 @@ msgstr "마스터 비밀번호가 변경되었습니다."
 msgid "Matching tags"
 msgstr "일치하는 태그"
 
+#: packages/core/src/app/components/WindowTitleBar.tsx
+msgid "Maximize"
+msgstr "최대화"
+
+#: packages/core/src/app/components/WindowTitleBar.tsx
+msgid "Minimize"
+msgstr "최소화"
+
 #: packages/core/src/app/screens/Settings/components/AppearanceSection.tsx
 msgid "Mode"
 msgstr "모드"
@@ -3584,6 +3593,7 @@ msgid "Resetting invalidates your old code."
 msgstr "재설정하면 이전 코드가 무효화됩니다."
 
 #: packages/core/src/app/bulk-actions/archive.tsx
+#: packages/core/src/app/components/WindowTitleBar.tsx
 #: packages/core/src/app/screens/EntryDetail/EntryDetail.tsx
 msgid "Restore"
 msgstr "복원"

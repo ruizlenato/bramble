@@ -1315,6 +1315,7 @@ msgid "Clock"
 msgstr "ঘড়ি"
 
 #: packages/core/src/app/components/ui/modal.tsx
+#: packages/core/src/app/components/WindowTitleBar.tsx
 #: packages/core/src/app/routes/PasskeyVerifyRoute.tsx
 #: packages/core/src/app/screens/Restore/RestoreShell.tsx
 #: packages/core/src/app/screens/Settings/components/BackupSection.tsx
@@ -2960,6 +2961,14 @@ msgstr "মাস্টার পাসওয়ার্ড আপডেট হ
 msgid "Matching tags"
 msgstr "মিলে যাওয়া ট্যাগ"
 
+#: packages/core/src/app/components/WindowTitleBar.tsx
+msgid "Maximize"
+msgstr "বড় করুন"
+
+#: packages/core/src/app/components/WindowTitleBar.tsx
+msgid "Minimize"
+msgstr "ছোট করুন"
+
 #: packages/core/src/app/screens/Settings/components/AppearanceSection.tsx
 msgid "Mode"
 msgstr "মোড"
@@ -3881,6 +3890,7 @@ msgid "Resetting invalidates your old code."
 msgstr "রিসেট করলে আপনার পুরোনো কোড আর কাজ করবে না।"
 
 #: packages/core/src/app/bulk-actions/archive.tsx
+#: packages/core/src/app/components/WindowTitleBar.tsx
 #: packages/core/src/app/screens/EntryDetail/EntryDetail.tsx
 msgid "Restore"
 msgstr "রিস্টোর"
