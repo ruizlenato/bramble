@@ -22,7 +22,9 @@
 				"center": true,
 				"resizable": true,
 				"fullscreen": false,
-				"contentProtected": true
+				"contentProtected": true,
+				"titleBarStyle": "Overlay",
+				"hiddenTitle": true
 			},
 			{
 				"label": "spotlight",

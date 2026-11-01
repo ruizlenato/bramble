@@ -1,4 +1,12 @@
-import { App, OptionsApp, type OptionsScreen, type Platform, PlatformProvider } from "@core/index";
+import {
+	App,
+	LocaleGate,
+	OptionsApp,
+	type OptionsScreen,
+	type Platform,
+	PlatformProvider,
+	WindowTitleBar,
+} from "@core/index";
 import { invoke } from "@tauri-apps/api/core";
 import { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
@@ -24,7 +32,14 @@ import { initMailbox } from "./sync/mailbox";
 import { initRosterSync } from "./sync/roster";
 import { onTotpHandoff } from "./totp-handoff";
 import { listenForMenuUpdateCheck, promptForUpdateOnLaunch } from "./updates-prompt";
-import { installWindowShortcuts, syncTrayTheme } from "./window-chrome";
+import {
+	installWindowShortcuts,
+	isMac,
+	isWindows,
+	mainWindow,
+	syncTrayTheme,
+	useMaximized,
+} from "./window-chrome";
 
 // The e2e harness's bridge: dev server only, opt-in. See scripts/vite-e2e-bridge.mjs.
 if (import.meta.env.DEV && import.meta.env.VITE_E2E_BRIDGE === "1") void import("./e2e-bridge");
@@ -55,6 +70,7 @@ function Root() {
 	// One window, so these are views rather than the extension's separate options page.
 	const [view, setView] = useState<"app" | "setup" | OptionsScreen>("app");
 	const [pendingTotp, setPendingTotp] = useState<{ uri: string } | null>(null);
+	const maximized = useMaximized(mainWindow);
 
 	useEffect(() => registerOpenSetup((screen?: OptionsScreen) => setView(screen ?? "setup")), []);
 
@@ -93,9 +109,28 @@ function Root() {
 		[],
 	);
 
-	if (view === "app") return <App pendingTotp={pendingTotp ?? undefined} />;
+	const content =
+		view === "app" ? (
+			<App pendingTotp={pendingTotp ?? undefined} />
+		) : (
+			<OptionsApp onComplete={() => setView("app")} screen={view === "setup" ? undefined : view} />
+		);
+	if (!isWindows && !isMac) return content;
+	// The caption sits outside the gates App and OptionsApp activate for themselves, so one
+	// gate is raised here; an already-active LocaleGate is a no-op.
 	return (
-		<OptionsApp onComplete={() => setView("app")} screen={view === "setup" ? undefined : view} />
+		<LocaleGate>
+			<div className="flex h-screen flex-col">
+				<WindowTitleBar
+					controls={isWindows}
+					isMaximized={maximized}
+					onMinimize={() => void mainWindow?.minimize()}
+					onToggleMaximize={() => void mainWindow?.toggleMaximize()}
+					onClose={() => void mainWindow?.close()}
+				/>
+				<div className="app-frame min-h-0 flex-1">{content}</div>
+			</div>
+		</LocaleGate>
 	);
 }
 

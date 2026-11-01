@@ -200,6 +200,19 @@ pub fn run() {
             }
             // Both windows start protected (tauri.conf.json); this lifts it if Settings said so.
             screen_capture::apply(app.handle());
+
+            // tao keeps WS_CAPTION and WS_THICKFRAME, so the frame under the webview-drawn
+            // caption stays native: resize, rounding, shadow, snap. Linux keeps its titlebar
+            // (a remapped one is dead there, see lifetime.rs), macOS its own.
+            // Failing to drop the native frame costs the custom caption, not the app: the vault
+            // still opens behind the system titlebar, which is the worst the platform does anyway.
+            #[cfg(target_os = "windows")]
+            if let Some(window) = app.get_webview_window(lifetime::MAIN) {
+                if let Err(e) = window.set_decorations(false) {
+                    log::warn!("could not remove the native window decorations: {e}");
+                }
+            }
+
             lifetime::install_tray(app.handle())?;
             // Logged, not fatal: another app holding the keys must not stop Bramble starting.
             if let Err(e) =

@@ -9,8 +9,14 @@
 // inverts a template icon by itself.
 
 import { invoke } from "@tauri-apps/api/core";
+import { getCurrentWindow, type Window } from "@tauri-apps/api/window";
+import { useEffect, useState } from "react";
 
-const isMac = navigator.userAgent.includes("Macintosh");
+export const isWindows = navigator.userAgent.includes("Windows");
+export const isMac = navigator.userAgent.includes("Macintosh");
+
+// Module scope, not Root state, so the maximized listener keys on one stable Window reference.
+export const mainWindow: Window | null = isWindows ? getCurrentWindow() : null;
 
 /**
  * Ctrl-W closes to the tray and Ctrl-Q quits, matching what the menu would have done.
@@ -62,4 +68,32 @@ export function syncTrayTheme() {
 	};
 	schedule();
 	new MutationObserver(schedule).observe(root, { attributes: true, attributeFilter: ["class"] });
+}
+
+// Snap layouts, Win+arrow and edge-drag all change maximize without toggleMaximize firing.
+// onResized, not the TauriEvent.WINDOW_RESIZED app event: that one fires for every window,
+// including Quick Access, and the main window's state has no business following the panel's.
+export function useMaximized(win: Window | null): boolean {
+	const [maximized, setMaximized] = useState(false);
+	useEffect(() => {
+		if (!win) return;
+		let alive = true;
+		const sync = () => {
+			void win.isMaximized().then(
+				(value) => {
+					if (alive) setMaximized(value);
+				},
+				() => {},
+			);
+		};
+		sync();
+		const unlisten = win.onResized(sync).catch(() => null);
+		return () => {
+			alive = false;
+			void unlisten.then((off) => {
+				off?.();
+			});
+		};
+	}, [win]);
+	return maximized;
 }
